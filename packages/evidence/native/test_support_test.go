@@ -13,6 +13,7 @@ import (
 	shimast "github.com/microsoft/typescript-go/shim/ast"
 	shimcore "github.com/microsoft/typescript-go/shim/core"
 	shimparser "github.com/microsoft/typescript-go/shim/parser"
+	shimtspath "github.com/microsoft/typescript-go/shim/tspath"
 
 	"github.com/samchon/ttsc/packages/lint/rule"
 )
@@ -76,7 +77,7 @@ func runGraphHints(
 			kind = shimcore.ScriptKindTSX
 		}
 		sources = append(sources, shimparser.ParseSourceFile(
-			shimast.SourceFileParseOptions{FileName: filepath.ToSlash(absolute)},
+			shimast.SourceFileParseOptions{FileName: shimtspath.RootedFilePathFromAbsolute(absolute)},
 			content,
 			kind,
 		))
@@ -161,7 +162,7 @@ func runIndexRuleAtRoot(
 		if !isTypeScriptTestPath(relative) {
 			continue
 		}
-		normalized := filepath.ToSlash(absolute)
+		normalized := shimtspath.RootedFilePathFromAbsolute(absolute)
 		kind := shimcore.ScriptKindTS
 		if strings.HasSuffix(strings.ToLower(relative), ".tsx") {
 			kind = shimcore.ScriptKindTSX
@@ -242,7 +243,7 @@ func parseTestSourceFile(
 		kind = shimcore.ScriptKindTSX
 	}
 	return shimparser.ParseSourceFile(
-		shimast.SourceFileParseOptions{FileName: absolute},
+		shimast.SourceFileParseOptions{FileName: shimtspath.RootedFilePathFromAbsolute(absolute)},
 		content,
 		kind,
 	)
@@ -377,7 +378,7 @@ func parseTypeScriptInventory(
 	t.Helper()
 	absolute := filepath.ToSlash(filepath.Join(t.TempDir(), filepath.FromSlash(path)))
 	file := shimparser.ParseSourceFile(
-		shimast.SourceFileParseOptions{FileName: absolute},
+		shimast.SourceFileParseOptions{FileName: shimtspath.RootedFilePathFromAbsolute(absolute)},
 		content,
 		shimcore.ScriptKindTS,
 	)

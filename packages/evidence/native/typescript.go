@@ -33,11 +33,11 @@ func extendTypeScriptInventories(
 ) {
 	bases := configuredBases(config, artifactTypeScript)
 	for _, file := range sources {
-		if file == nil || !isTypeScriptPath(file.FileName()) {
+		if file == nil || !isTypeScriptPath(string(file.FileName())) {
 			continue
 		}
 		for _, base := range bases {
-			relative, ok := relativeProjectPath(base.Absolute, file.FileName())
+			relative, ok := relativeProjectPath(base.Absolute, string(file.FileName()))
 			if !ok || !isTypeScriptPath(relative) {
 				continue
 			}

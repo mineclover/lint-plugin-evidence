@@ -12,6 +12,7 @@ import (
 	shimast "github.com/microsoft/typescript-go/shim/ast"
 	shimcore "github.com/microsoft/typescript-go/shim/core"
 	shimparser "github.com/microsoft/typescript-go/shim/parser"
+	shimtspath "github.com/microsoft/typescript-go/shim/tspath"
 )
 
 // typeScriptLoader materializes TypeScript inventories for a reference
@@ -88,7 +89,7 @@ func (loader *typeScriptLoader) parse(relative string) *artifactInventory {
 	}
 	file := shimparser.ParseSourceFile(
 		shimast.SourceFileParseOptions{
-			FileName: path.Join(loader.root, relative),
+			FileName: shimtspath.RootedFilePathFromAbsolute(path.Join(loader.root, relative)),
 		},
 		string(content),
 		kind,

@@ -9,6 +9,7 @@ import (
 	shimast "github.com/microsoft/typescript-go/shim/ast"
 	shimcore "github.com/microsoft/typescript-go/shim/core"
 	shimparser "github.com/microsoft/typescript-go/shim/parser"
+	shimtspath "github.com/microsoft/typescript-go/shim/tspath"
 )
 
 /**
@@ -69,7 +70,7 @@ class Internal {
 `
 	absolute := filepath.ToSlash(filepath.Join(t.TempDir(), "api.ts"))
 	file := shimparser.ParseSourceFile(
-		shimast.SourceFileParseOptions{FileName: absolute},
+		shimast.SourceFileParseOptions{FileName: shimtspath.RootedFilePathFromAbsolute(absolute)},
 		source,
 		shimcore.ScriptKindTS,
 	)
@@ -359,7 +360,7 @@ export type {
 `
 	absolute := filepath.ToSlash(filepath.Join(t.TempDir(), "exports.ts"))
 	file := shimparser.ParseSourceFile(
-		shimast.SourceFileParseOptions{FileName: absolute},
+		shimast.SourceFileParseOptions{FileName: shimtspath.RootedFilePathFromAbsolute(absolute)},
 		source,
 		shimcore.ScriptKindTS,
 	)
@@ -432,7 +433,7 @@ func TestTypeScriptInventoryExcludesJavaScriptProgramFiles(t *testing.T) {
 	parse := func(name string, kind shimcore.ScriptKind) *shimast.SourceFile {
 		return shimparser.ParseSourceFile(
 			shimast.SourceFileParseOptions{
-				FileName: filepath.ToSlash(filepath.Join(root, name)),
+				FileName: shimtspath.RootedFilePathFromAbsolute(filepath.Join(root, name)),
 			},
 			"export function run(): void {}",
 			kind,
@@ -472,7 +473,7 @@ func TestTypeScriptInventoryIncludesTSXProgramFiles(t *testing.T) {
 	root := t.TempDir()
 	file := shimparser.ParseSourceFile(
 		shimast.SourceFileParseOptions{
-			FileName: filepath.ToSlash(filepath.Join(root, "view.tsx")),
+			FileName: shimtspath.RootedFilePathFromAbsolute(filepath.Join(root, "view.tsx")),
 		},
 		"export const View = () => <div />;",
 		shimcore.ScriptKindTSX,

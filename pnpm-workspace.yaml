@@ -20,8 +20,8 @@ catalogs:
     "@typia/interface": *typia
     "@typia/utils": *typia
   typescript:
-    typescript: ^7.0.2
-    ttsc: &ttsc ^0.40.1
+    typescript: ^7.1.2
+    ttsc: &ttsc ^0.41.2
     "@ttsc/lint": *ttsc
     # Declared for the benchmark template, which consumes the Vite plugin this
     # repository does not. Its version follows `ttsc` because they ship as one.
